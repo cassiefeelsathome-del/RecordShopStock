@@ -1,9 +1,9 @@
 package recordmaestro;
 
-import recordmaestro.controller.AlbumController;
-import recordmaestro.model.AlbumRepository;
-import recordmaestro.model.InMemoryRecordRepository;
-import recordmaestro.view.AlbumView;
+import recordmaestro.controller.ItemController;
+import recordmaestro.model.ItemRepository;
+import recordmaestro.model.InMemoryItemRepository;
+import recordmaestro.view.ItemView;
 import javax.swing.SwingUtilities;
 
 /**
@@ -15,11 +15,11 @@ public class Main {
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            AlbumRepository repo = new InMemoryRecordRepository();
+            ItemRepository repo = new InMemoryItemRepository();
             // In M4 the line above becomes:
             // AlbumRepository repo = new PersistentAlbumRepository();
-            AlbumView view = new AlbumView();
-            new AlbumController(repo, view);
+            ItemView view = new ItemView();
+            new ItemController(repo, view);
             view.setVisible(true);
         });
     }

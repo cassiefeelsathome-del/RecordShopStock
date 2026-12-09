@@ -1,6 +1,6 @@
 package recordmaestro.view;
 
-import recordmaestro.model.Album;
+import recordmaestro.model.Item;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
@@ -19,7 +19,7 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 
-public class AlbumView extends JFrame {
+public class ItemView extends JFrame {
     /**
      * The window. It shows data and reports clicks, and decides nothing.
      * Unit 8 - inheritance: a AlbumView IS a JFrame, with our parts added.
@@ -36,11 +36,11 @@ public class AlbumView extends JFrame {
     private final JButton deleteButton = new JButton("Delete");
     private final JButton clearButton = new JButton("Clear");
 
-    private final AlbumTableModel tableModel = new AlbumTableModel();
+    private final ItemTableModel tableModel = new ItemTableModel();
     private final JTable table = new JTable(tableModel);
     private final JLabel statusLabel = new JLabel(" ");
 
-    public AlbumView() {
+    public ItemView() {
         super("Album Maestro"); // window title
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // brief 2.7
         setLayout(new BorderLayout(8, 8)); // set before adding
@@ -122,14 +122,14 @@ public class AlbumView extends JFrame {
     }
 
     // ===== Showing things =====
-    public void showAlbums(List<Album> albums) {
+    public void showAlbums(List<Item> albums) {
         tableModel.setAlbums(albums);
     }
     /** The drink in the selected row, or null when no row is selected. */
-    public Album getSelectedAlbum() {
+    public Item getSelectedAlbum() {
         return tableModel.getAlbumAt(table.getSelectedRow());
     }
-    public void fillForm(Album album) {
+    public void fillForm(Item album) {
         titleField.setText(album.getTitle());
         artistField.setText(album.getArtist());
         priceField.setText(String.format("%.2f", album.getPrice()));

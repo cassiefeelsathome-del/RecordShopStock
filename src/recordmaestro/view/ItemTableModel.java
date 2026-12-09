@@ -9,7 +9,7 @@
 
 package recordmaestro.view;
 
-import recordmaestro.model.Album;
+import recordmaestro.model.Item;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
@@ -20,13 +20,13 @@ import javax.swing.table.AbstractTableModel;
 * the bookkeeping; we supply only the methods that are about drinks.
 */
 
-public class AlbumTableModel extends AbstractTableModel {
+public class ItemTableModel extends AbstractTableModel {
 
     private static final String[] COLUMN = {"id", "title", "artist", "price", "inStock"};
 
-    private List<Album> albums = new ArrayList<>();
+    private List<Item> albums = new ArrayList<>();
 
-    public Album getAlbumAt(int row){
+    public Item getAlbumAt(int row){
         if (row < 0 || row >= albums.size()){
             return null;
         }
@@ -34,7 +34,7 @@ public class AlbumTableModel extends AbstractTableModel {
     }
 
     /** Replaces every row, then tells the JTable to redraw itself. */
-    public void setAlbums(List<Album> newAlbums) {
+    public void setAlbums(List<Item> newAlbums) {
         albums = new ArrayList<>(newAlbums);   // our own copy - Unit 7
         fireTableDataChanged();
     }
@@ -66,7 +66,7 @@ public class AlbumTableModel extends AbstractTableModel {
 
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
-        Album d = albums.get(rowIndex);
+        Item d = albums.get(rowIndex);
         switch (columnIndex) {
             case 0:
                 return d.getId();

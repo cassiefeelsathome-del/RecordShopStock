@@ -1,8 +1,8 @@
 package recordmaestro.controller;
 
-import recordmaestro.model.Album;
-import recordmaestro.model.AlbumRepository;
-import recordmaestro.view.AlbumView;
+import recordmaestro.model.Item;
+import recordmaestro.model.ItemRepository;
+import recordmaestro.view.ItemView;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,13 +11,13 @@ import java.util.List;
  * The View reports a click; the Controller reads the form, asks the
  * repository to do the work, and tells the View what to show next.
  */
-public class AlbumController {
+public class ItemController {
 
     // Unit 8 - polymorphism: declared as the interface, never the class.
-    private final AlbumRepository repository;
-    private final AlbumView view;
+    private final ItemRepository repository;
+    private final ItemView view;
 
-    public AlbumController(AlbumRepository repository, AlbumView view) {
+    public ItemController(ItemRepository repository, ItemView view) {
         this.repository = repository;
         this.view = view;
 
@@ -36,23 +36,23 @@ public class AlbumController {
     // ===== The four operations, plus Clear =====
 
     private void createAlbum() {
-        Album album = readForm(0);        // 0 = new, so save() creates
+        Item album = readForm(0);        // 0 = new, so save() creates
         if (album == null) {
             return;                             // readForm already told the user
         }
-        Album saved = repository.save(album);
+        Item saved = repository.save(album);
         refreshTable();
         view.clearForm();
         view.showMessage("Saved " + saved.getTitle() + " as #" + saved.getId() + ".");
     }
 
     private void updateAlbum() {
-        Album selected = view.getSelectedAlbum();
+        Item selected = view.getSelectedAlbum();
         if (selected == null) {
             view.showError("Nothing selected. Click a album in the table first.");
             return;
         }
-        Album changed = readForm(selected.getId());   // same id: save() replaces
+        Item changed = readForm(selected.getId());   // same id: save() replaces
         if (changed == null) {
             return;                                         // readForm already told the user
         }
@@ -63,7 +63,7 @@ public class AlbumController {
     }
 
     private void deleteAlbum() {
-        Album selected = view.getSelectedAlbum();
+        Item selected = view.getSelectedAlbum();
         if (selected == null) {
             view.showError("Nothing selected. Click a album in the table first.");
             return;
@@ -85,7 +85,7 @@ public class AlbumController {
 
     /** Runs when the user clicks a row: copy that album into the form. */
     private void showSelectedAlbum() {
-        Album selected = view.getSelectedAlbum();
+        Item selected = view.getSelectedAlbum();
         if (selected != null) {
             view.fillForm(selected);
             view.showMessage("Selected #" + selected.getId() + ". Edit, then Update or Delete.");
@@ -99,7 +99,7 @@ public class AlbumController {
      * telling the user what is wrong. The form is left as it is, so the
      * user keeps everything they typed (brief 2.6). This is M2's tryCreate.
      */
-    private Album readForm(int id) {
+    private Item readForm(int id) {
         String priceText = view.getPriceInput().trim();
         if (priceText.isEmpty()) {
             view.showError("Price is required.");
@@ -114,7 +114,7 @@ public class AlbumController {
         }
         try {
             // The entity's setters check the name, type and negative price.
-            return new Album(id, view.getTitleInput(), view.getArtistInput(),
+            return new Item(id, view.getTitleInput(), view.getArtistInput(),
                     price, view.InStockInput());
         } catch (IllegalArgumentException e) {
             view.showError(e.getMessage());
@@ -129,25 +129,25 @@ public class AlbumController {
     /** An empty store gets the ten sample albums, so the table is never blank. */
     private void loadSampleAlbumsIfEmpty() {
         if (repository.findAll().isEmpty()) {
-            for (Album album : sampleAlbums()) {
+            for (Item album : sampleAlbums()) {
                 repository.save(album);
             }
         }
     }
 
     /** Ten seed albums (brief 4.2: seed data). */
-    private List<Album> sampleAlbums() {
-        List<Album> list = new ArrayList<>();
-        list.add(new Album("Kind of Blue", "Miles Davis", 24.99, true));
-        list.add(new Album("Rumours", "Fleetwood Mac", 27.99, true));
-        list.add(new Album("Abbey Road", "The Beatles", 29.99, true));
-        list.add(new Album("Thriller", "Michael Jackson", 22.50, true));
-        list.add(new Album("Blue", "Joni Mitchell", 25.00, false));
-        list.add(new Album("Purple Rain", "Prince", 26.50, true));
-        list.add(new Album("Nevermind", "Nirvana", 23.99, false));
-        list.add(new Album("Random Access Memories", "Daft Punk", 34.99, true));
-        list.add(new Album("Lemonade", "Beyonce", 31.00, false));
-        list.add(new Album("A Love Supreme", "John Coltrane", 21.75, true));
+    private List<Item> sampleAlbums() {
+        List<Item> list = new ArrayList<>();
+        list.add(new Item("Kind of Blue", "Miles Davis", 24.99, true));
+        list.add(new Item("Rumours", "Fleetwood Mac", 27.99, true));
+        list.add(new Item("Abbey Road", "The Beatles", 29.99, true));
+        list.add(new Item("Thriller", "Michael Jackson", 22.50, true));
+        list.add(new Item("Seed of a Seed", "Haley Heynderickx", 25.00, false));
+        list.add(new Item("Purple Rain", "Prince", 26.50, true));
+        list.add(new Item("Nevermind", "Nirvana", 23.99, false));
+        list.add(new Item("To Learn", "Leith Rosss", 34.99, true));
+        list.add(new Item("Lemonade", "Beyonce", 31.00, false));
+        list.add(new Item("A Love Supreme", "John Coltrane", 21.75, true));
         return list;
     }
 }
