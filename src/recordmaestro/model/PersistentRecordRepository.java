@@ -67,14 +67,7 @@ public class PersistentRecordRepository implements AlbumRepository {
 
     @Override
     public Album findById(int id) {
-        // TODO 1: like findAll, but for one row.
-        // - Open connect() and a PreparedStatement for SELECT_ONE in one
-        // try-with-resources; fill the ? with ps.setInt(1, id).
-        // - Run executeQuery() in a second, inner try-with-resources.
-        // - One row: return toDrink(rs). No row: return null (the same
-        // answer the in-memory version gives for a missing id).
-        // - catch SQLException: throw an IllegalStateException whose message is
-        // "Could not look up drink #" + id + "."
+        
         try (Connection con = connect(); 
              PreparedStatement ps = con.prepareStatement(SELECT_ONE)) {
             ps.setInt(1, id);
@@ -99,10 +92,7 @@ public class PersistentRecordRepository implements AlbumRepository {
 
     @Override
     public void deleteById(int id) {
-        // TODO 2: Unit 13.6's deleteById, changed using the table above.
-        // - Use the DELETE constant.
-        // - Deleting an id that does not exist is not an error: 0 rows is fine.
-        // - Message: "Could not delete drink #" + id + "."
+        
         try (Connection conn = connect();
              PreparedStatement ps = conn.prepareStatement(DELETE)) {
             ps.setInt(1, id);
@@ -114,14 +104,7 @@ public class PersistentRecordRepository implements AlbumRepository {
 
     // ===== Create and Update =====
     private Album insert(Album album) {
-        // TODO 3: Unit 13.6's insert, changed using the table above.
-        // - Keep prepareStatement(INSERT, new String[] {"ID"}): it asks Oracle
-        // to hand back the ID it generates for the new row.
-        // - fillParameters(ps, drink), then executeUpdate().
-        // - Read the new id with getGeneratedKeys() and drink.setId(...).
-        // This line is what stops "two rows for one edit" (appendix A.3).
-        // - Return the drink, now carrying its id.
-        // - Message: "Could not save " + drink.getName() + "."
+        
         try (Connection conn = connect();
              PreparedStatement ps = conn.prepareStatement(INSERT, new String[] {"ID"})) {
             fillParameters(ps, album);
@@ -138,16 +121,7 @@ public class PersistentRecordRepository implements AlbumRepository {
     }
 
     private Album update(Album album) {
-        // TODO 4: Unit 13.6's update, changed using the table above, plus
-        // one rule it lacks:
-        // - fillParameters fills ? 1 to 4; set ? 5, the id, yourself.
-        // - Keep the number executeUpdate() returns: the rows changed.
-        // - Message if SQL fails: "Could not update " + drink.getName() + "."
-        // - If 0 rows changed, no drink has that id. After the try/catch,
-        // throw new IllegalArgumentException("No drink with id "
-        // + drink.getId() + " to update."), exactly as
-        // InMemoryCoffeeRepository does.
-        // - Otherwise return the drink.
+        
         int rowsUpdated;
         try (Connection conn = connect();
              PreparedStatement ps = conn.prepareStatement(UPDATE)) {

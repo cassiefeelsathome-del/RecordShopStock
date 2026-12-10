@@ -2,7 +2,6 @@ package recordmaestro;
 
 import recordmaestro.controller.AlbumController;
 import recordmaestro.model.AlbumRepository;
-import recordmaestro.model.InMemoryRecordRepository;
 import recordmaestro.model.PersistentRecordRepository;
 import recordmaestro.view.AlbumView;
 import javax.swing.SwingUtilities;
