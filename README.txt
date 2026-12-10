@@ -26,7 +26,9 @@ WHAT WORKS
 WHAT DOES NOT / KNOWN LIMITS
     - Deleting every Album and restarting reloads the ten sample albums.
     - Prices above 999.99 are refused (PRICE is NUMBER(5,2)).
-    - POP ups are not consistat
+    - POP ups are not consistent location
+    - needs to have db.properties in order to save/find any albums
+    - err
 
 ## Folder Structure
 
