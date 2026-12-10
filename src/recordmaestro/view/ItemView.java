@@ -52,7 +52,7 @@ public class ItemView extends JFrame {
         add(new JScrollPane(table), BorderLayout.CENTER);
         // --- the form, on the right: a label beside every field ---
         JPanel form = new JPanel(new GridLayout(0, 1, 4, 4));
-        form.setBorder(BorderFactory.createTitledBorder("Drink details"));
+        form.setBorder(BorderFactory.createTitledBorder("Album details"));
         form.add(new JLabel("Title:"));
         form.add(titleField);
         form.add(new JLabel("Artist:"));

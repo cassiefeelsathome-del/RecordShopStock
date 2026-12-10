@@ -85,7 +85,7 @@ public class PersistentItemRepository implements ItemRepository {
     @Override
     public Item save(Item album) {
         if (album == null) {
-        throw new IllegalArgumentException("Cannot save a missing drink.");
+        throw new IllegalArgumentException("Cannot save a missing album.");
         }
         return album.getId() == 0 ? insert(album) : update(album);
     }
