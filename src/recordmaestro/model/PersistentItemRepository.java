@@ -22,7 +22,7 @@ import java.util.Properties;
 * (brief 2.3): Unit 13 keeps USER and PASS in DBConnectionFactory; we
 don't.
 */
-public class PersistentRecordRepository implements AlbumRepository {
+public class PersistentItemRepository implements ItemRepository {
 
     private static final String SETTINGS_FILE = "db.properties";
     private static final String TABLE_EXISTS =
@@ -51,8 +51,8 @@ public class PersistentRecordRepository implements AlbumRepository {
     private boolean tableReady = false; // the table check runs once per program run
 
     @Override
-    public List<Album> findAll() {
-        List<Album> albums = new ArrayList<>();
+    public List<Item> findAll() {
+        List<Item> albums = new ArrayList<>();
         try (Connection conn = connect();
         Statement st = conn.createStatement();
         ResultSet rs = st.executeQuery(SELECT_ALL)) {
@@ -66,7 +66,7 @@ public class PersistentRecordRepository implements AlbumRepository {
     }
 
     @Override
-    public Album findById(int id) {
+    public Item findById(int id) {
         
         try (Connection con = connect(); 
              PreparedStatement ps = con.prepareStatement(SELECT_ONE)) {
@@ -83,7 +83,7 @@ public class PersistentRecordRepository implements AlbumRepository {
     }
 
     @Override
-    public Album save(Album album) {
+    public Item save(Item album) {
         if (album == null) {
         throw new IllegalArgumentException("Cannot save a missing drink.");
         }
@@ -103,7 +103,7 @@ public class PersistentRecordRepository implements AlbumRepository {
     }
 
     // ===== Create and Update =====
-    private Album insert(Album album) {
+    private Item insert(Item album) {
         
         try (Connection conn = connect();
              PreparedStatement ps = conn.prepareStatement(INSERT, new String[] {"ID"})) {
@@ -120,7 +120,7 @@ public class PersistentRecordRepository implements AlbumRepository {
         }
     }
 
-    private Album update(Album album) {
+    private Item update(Item album) {
         
         int rowsUpdated;
         try (Connection conn = connect();
@@ -140,7 +140,7 @@ public class PersistentRecordRepository implements AlbumRepository {
 
     // ===== Helpers =====
     /** Parameters 1 to 4 are the same for INSERT and UPDATE. */
-    private void fillParameters(PreparedStatement ps, Album album) throws SQLException {
+    private void fillParameters(PreparedStatement ps, Item album) throws SQLException {
         ps.setString(1, album.getTitle());
         ps.setString(2, album.getArtist());
         ps.setDouble(3, album.getPrice());
@@ -148,8 +148,8 @@ public class PersistentRecordRepository implements AlbumRepository {
     }
 
     /** One row of the result becomes one Album. */
-    private Album toRecord(ResultSet rs) throws SQLException {
-        return new Album(rs.getInt("ID"), rs.getString("TITLE"),
+    private Item toRecord(ResultSet rs) throws SQLException {
+        return new Item(rs.getInt("ID"), rs.getString("TITLE"),
         rs.getString("ARTIST"), rs.getDouble("PRICE"),
         rs.getInt("INSTOCK") == 1);
     }

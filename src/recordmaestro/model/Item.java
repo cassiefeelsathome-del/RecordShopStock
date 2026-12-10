@@ -11,7 +11,7 @@ package recordmaestro.model;
  * @author Lucky
  */
 
-public class Album {
+public class Item {
 
     private int id; //for keeping track of albums
     private String title;
@@ -19,11 +19,11 @@ public class Album {
     private double price;
     private boolean inStock= false;
 
-    public Album(String title, String artist, double price, boolean inStock){
+    public Item(String title, String artist, double price, boolean inStock){
         this(0, title, artist, price, inStock);
     }
 
-    public Album(int id, String title, String artist, double price, boolean inStock){
+    public Item(int id, String title, String artist, double price, boolean inStock){
         setId(id);
         setTitle(title);
         setArtist(artist);

@@ -12,19 +12,19 @@ import java.util.List;
  */
 
 
-public class InMemoryRecordRepository implements AlbumRepository{
+public class InMemoryItemRepository implements ItemRepository{
 
-    private final List<Album> albums = new ArrayList<>();
+    private final List<Item> albums = new ArrayList<>();
     private int nextId = 1;
 
     @Override
-    public List<Album> findAll() {
+    public List<Item> findAll() {
         return new ArrayList<>(albums);
     }
 
     @Override
-    public Album findById(int id) {
-        for (Album a: albums){
+    public Item findById(int id) {
+        for (Item a: albums){
             if (a.getId() == id){
                 return a;
             }
@@ -33,7 +33,7 @@ public class InMemoryRecordRepository implements AlbumRepository{
     }
 
     @Override
-    public Album save(Album album) {
+    public Item save(Item album) {
         if(album == null){
             throw new IllegalArgumentException("Cannot save a missing album");
         }

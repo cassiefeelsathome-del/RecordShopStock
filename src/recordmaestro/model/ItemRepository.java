@@ -11,12 +11,12 @@ import java.util.List;
  * @author Juna
  * @author Lucky
  */
-public interface AlbumRepository {
-    List<Album> findAll();
+public interface ItemRepository {
+    List<Item> findAll();
     
-    Album findById(int id);
+    Item findById(int id);
 
-    Album save(Album album);
+    Item save(Item album);
     
     void deleteById(int id);
 

@@ -1,9 +1,9 @@
 package recordmaestro;
 
-import recordmaestro.controller.AlbumController;
-import recordmaestro.model.AlbumRepository;
-import recordmaestro.model.PersistentRecordRepository;
-import recordmaestro.view.AlbumView;
+import recordmaestro.controller.ItemController;
+import recordmaestro.model.ItemRepository;
+import recordmaestro.model.PersistentItemRepository;
+import recordmaestro.view.ItemView;
 import javax.swing.SwingUtilities;
 
 /**
@@ -11,15 +11,15 @@ import javax.swing.SwingUtilities;
 * Unit 12 - every Swing object is built on the event dispatch thread,
 * inside SwingUtilities.invokeLater (brief 2.5).
 */
-public class Main {
+public class ConsoleMain {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            AlbumRepository repo = new PersistentRecordRepository();
+            ItemRepository repo = new PersistentItemRepository();
             // CoffeeRepository repo = new InMemoryCoffeeRepository();
             // ^ the only line that changes. Swap them back for the demo
             // fallback if the database will not open (brief 2.2).
-            AlbumView view = new AlbumView();
-            new AlbumController(repo, view);
+            ItemView view = new ItemView();
+            new ItemController(repo, view);
             view.setVisible(true);
         });
     }   
