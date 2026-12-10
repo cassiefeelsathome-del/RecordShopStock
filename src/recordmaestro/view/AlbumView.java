@@ -155,6 +155,12 @@ public class AlbumView extends JFrame {
         statusLabel.setForeground(Color.RED.darker());
         statusLabel.setText(message);
     }
+    
+    /** A pop-up for problems the user must not miss, such as no database. */
+    public void showErrorDialog(String message) {
+        JOptionPane.showMessageDialog(this, message, "Record Maestro",
+            JOptionPane.ERROR_MESSAGE);
+    }
 
     /** Asks a yes/no question; true only if the user clicks Yes. */
     public boolean confirm(String question) {
@@ -163,6 +169,5 @@ public class AlbumView extends JFrame {
         return answer == JOptionPane.YES_OPTION;
     }
     
-
 
 }

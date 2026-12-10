@@ -1,0 +1,5 @@
+# Coffee Maestro database settings, read by PersistentCoffeeRepository.
+# This file holds a password: do not submit it or share it.
+url=jdbc:oracle:thin:@//localhost:1521/XEPDB1
+user=PDBADMIN
+password=CHANGE_ME

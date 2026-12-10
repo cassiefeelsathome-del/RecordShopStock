@@ -28,10 +28,20 @@ public class AlbumController {
         view.addClearListener(e -> clearForm());
         view.addSelectionListener(this::showSelectedAlbum);
 
-        loadSampleAlbumsIfEmpty();
-        refreshTable();
-        view.showMessage("Ready. " + repository.findAll().size() + " albums loaded.");
+        try{
+            loadSampleAlbumsIfEmpty();
+            refreshTable();
+            view.showMessage("Ready. " + repository.findAll().size() + " albums loaded.");
+        }catch (IllegalStateException e) {
+            // Brief 2.6: say plainly what failed; do not pretend the data loaded.
+            reportFailure(e);
+            view.showErrorDialog(e.getMessage()
+                + "\nThe window will open, but nothing can be saved until"
+                + "\nthe database can be reached.");
+        }
     }
+
+    
 
     // ===== The four operations, plus Clear =====
 
@@ -40,10 +50,15 @@ public class AlbumController {
         if (album == null) {
             return;                             // readForm already told the user
         }
-        Album saved = repository.save(album);
-        refreshTable();
-        view.clearForm();
-        view.showMessage("Saved " + saved.getTitle() + " as #" + saved.getId() + ".");
+
+        try{
+            Album saved = repository.save(album);
+            refreshTable();
+            view.clearForm();
+            view.showMessage("Saved " + saved.getTitle() + " as #" + saved.getId() + ".");
+        } catch (IllegalStateException e) {
+            reportFailure(e); // the form keeps what was typed
+        }
     }
 
     private void updateAlbum() {
@@ -122,6 +137,16 @@ public class AlbumController {
         }
     }
 
+    /**
+    * The user gets the plain message in the status line; the programmer
+    * gets the technical cause in the Output window. Nothing is pretended.
+    */
+    private void reportFailure(IllegalStateException e) {
+        view.showError(e.getMessage() + " Nothing was changed.");
+        System.err.println("Storage problem: " + e.getMessage() + " Cause: "
+            + e.getCause());
+    }
+
     private void refreshTable() {
         view.showAlbums(repository.findAll());
     }
@@ -145,7 +170,7 @@ public class AlbumController {
         list.add(new Album("Blue", "Joni Mitchell", 25.00, false));
         list.add(new Album("Purple Rain", "Prince", 26.50, true));
         list.add(new Album("Nevermind", "Nirvana", 23.99, false));
-        list.add(new Album("Random Access Memories", "Daft Punk", 34.99, true));
+        list.add(new Album("Seed of a Seed", "Haley Hendriyx", 34.99, true));
         list.add(new Album("Lemonade", "Beyonce", 31.00, false));
         list.add(new Album("A Love Supreme", "John Coltrane", 21.75, true));
         return list;
